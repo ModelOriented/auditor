@@ -75,7 +75,12 @@ test_that("plot_halfnormal", {
 })
 
 test_that("plot_lift", {
-  expect_is(plot_lift(ev_rf, ev_glm), "gg")
+  warnings <- testthat::capture_warnings({
+    p <- plot_lift(ev_rf, ev_glm)
+    expect_is(p, "gg")
+    ggplot2::ggplot_build(p)
+  })
+  expect_false(any(grepl("guide", warnings, fixed = TRUE)))
 })
 
 test_that("plot_roc", {
