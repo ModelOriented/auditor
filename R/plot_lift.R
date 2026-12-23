@@ -105,7 +105,7 @@ plot_lift <- function(object, ..., zeros = TRUE) {
     xlab("Rate of positive prediction") +
     ylab("True positive") +
     ggtitle("LIFT Chart") +
-    scale_linetype_manual(values = c("solid", "dashed"), guide = FALSE)
+    scale_linetype_manual(values = c("solid", "dashed"), guide = "none")
 
   # X axis labels
   p <- p +
